@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2d">
+  <link rel="icon" type="image/jpeg" href="./LOGO%20GUARDIA%20NAVIDAD.jpg">
   <title>Puesto Uno | Centro de operaciones</title>
   <style>
     :root {
@@ -67,6 +68,7 @@
       height: 46px;
       flex: 0 0 auto;
       place-items: center;
+      overflow: hidden;
       color: #092118;
       background: linear-gradient(145deg, #8af0c2, #35bd8b);
       border: 1px solid rgba(199, 255, 228, .55);
@@ -76,7 +78,7 @@
     }
 
     .brand:hover .brand-mark { transform: translateY(-2px) rotate(-4deg); box-shadow: 0 12px 28px rgba(53, 189, 139, .3); }
-    .brand-mark svg { display: block; width: 30px; height: 30px; }
+    .brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .brand-name { margin: 0; font-size: 16px; font-weight: 750; letter-spacing: .09em; }
     .brand-caption { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
     .section-label {
@@ -345,6 +347,16 @@
       animation: alert-card-enter .28s cubic-bezier(.2,.75,.25,1) both;
     }
 
+    .temperature-alert-logo {
+      display: block;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(248, 113, 113, .45);
+    }
+
     .temperature-alert-card h2 { margin: 0 0 10px; font-size: 20px; }
     .temperature-alert-card p { margin: 0 0 22px; color: #c0ccdc; font-size: 14px; line-height: 1.6; }
     .temperature-alert-card button {
@@ -411,10 +423,7 @@
     <aside class="sidebar" aria-label="Navegación principal">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 3.5 34 9v9.2c0 8.8-5.7 14.7-14 18.3C11.7 32.9 6 27 6 18.2V9l14-5.5Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
-            <path d="M14.2 15.2c0-2.3 2.1-4 5.5-4 2.1 0 4 .6 5.5 1.8M25.6 24.8c0 2.3-2.1 4-5.5 4-2.1 0-4-.6-5.5-1.8M20 10.8v18.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>
+          <img src="./LOGO%20GUARDIA%20NAVIDAD.jpg" alt="Logo Guardia Navidad - Puesto Uno">
         </div>
         <div>
           <p class="brand-name">PUESTO UNO</p>
@@ -535,6 +544,7 @@
 
   <section class="temperature-alert-modal" id="temperature-alert-modal" role="alertdialog" aria-modal="true" aria-labelledby="temperature-alert-title" aria-describedby="temperature-alert-description">
     <div class="temperature-alert-card">
+      <img class="temperature-alert-logo" src="./LOGO%20GUARDIA%20NAVIDAD.jpg" alt="Logo Guardia Navidad">
       <h2 id="temperature-alert-title">Alerta de control de temperatura</h2>
       <p id="temperature-alert-description">Realice el control horario obligatorio del servidor.</p>
       <button type="button" id="temperature-alert-open">Ir al control de temperatura</button>
@@ -717,7 +727,6 @@
     });
 
     mainFrame.addEventListener("load", () => frameShell.classList.remove("is-navigating"));
-
   </script>
 </body>
 </html>
